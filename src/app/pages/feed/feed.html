@@ -1,57 +1,35 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Feed</title>
 </head>
+
 <body>
     <div class="feed-container">
+        <h2>Activity</h2>
+        @for (item of feedContent; track item.post_id) {
         <div class="card-container">
-            <span class="post-time">20 min ago</span>
+            <span class="post-time">{{item.post_date}}</span>
 
             <i class="post-thumbnail post-thumbnail fa-regular fa-comments"></i>
-            <div>
-                <span class="username">JorgeZ115 </span>
-                <span class="post-description">Read a chapter of </span>
-                <span class="post-content-title">Witch Hat Atelier</span>
-                <img class="post-user" src="" alt="">
-            </div>
-            <div class="post-reactions">
-                <span class="comments-count">1 <i class="fa-solid fa-comments"></i></span>
-                <span class="likes-count">5 <i class="fa-solid fa-heart"></i></span>
-            </div>
-        </div>
-
-        <div class="card-container">
-            <span class="post-time">30 min ago</span>
-            <i class="post-thumbnail fa-regular fa-comments"></i>
             <div class="post-content">
-                <span class="username">JorgeZ115 </span>
-                <span class="post-description">Read a chapter of </span>
-                <span class="post-content-title">Witch Hat Atelier</span>
+                <div class="username">
+                    <a>{{item.user_id}} </a>
+                </div>
+                <span class="post-description">Read a chapter of <a
+                        class="post-content-title">{{item.attachment_title}}</a></span>
                 <img class="post-user" src="" alt="">
             </div>
             <div class="post-reactions">
-                <span class="comments-count">1 <i class="fa-solid fa-comments"></i></span>
-                <span class="likes-count">5 <i class="fa-solid fa-heart"></i></span>
+                <span class="comments-count">{{item.post_comments.length}} <i class="fa-solid fa-comments"></i></span>
+                <span class="likes-count">{{item.post_likes.length}} <i class="fa-solid fa-heart"></i></span>
             </div>
         </div>
-
-        <div class="card-container">
-            <span class="post-time">40 min ago</span>
-            <i class="post-thumbnail fa-regular fa-comments"></i>
-            <div>
-                <span class="username">JorgeZ115 </span>
-                <span class="post-description">Read a chapter of </span>
-                <span class="post-content-title">Witch Hat Atelier</span>
-                <img class="post-user" src="" alt="">
-            </div>
-            <div class="post-reactions">
-                <span class="comments-count">1 <i class="fa-solid fa-comments"></i></span>
-                <span class="likes-count">5 <i class="fa-solid fa-heart"></i></span>
-            </div>
-        </div>
+        }
     </div>
 </body>
+
 </html>
