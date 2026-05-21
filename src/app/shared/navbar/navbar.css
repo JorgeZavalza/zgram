@@ -1,0 +1,33 @@
+body {
+    background: var(--bg-overlay);
+}
+
+.nav {
+    min-height: var(--header-height);
+    display: flex;
+    align-items: center;
+    justify-content: space-around;
+    background-color: var(--card-bg);
+}
+
+a {
+    text-decoration: none;
+    color: var(--primary-color);
+    font-size: 1.4rem;
+}
+
+.logo {
+    font-size: x-large;
+    background: linear-gradient(to right, var(--primary-color), var(--primary-light));
+    color: transparent;
+    background-clip: text;
+}
+
+.nav-header-list ul {
+    flex-direction: row;
+    align-items: center;
+}
+
+.nav-header-list a {
+    padding: 10px;
+}

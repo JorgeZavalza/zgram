@@ -1,0 +1,60 @@
+body {
+    min-height: var(--body-height);
+    display: flex;
+    justify-content: center;
+    padding-top: 100px;
+    background: var(--bg-dark);
+    color: var(--primary-light);
+}
+
+.feed-container {
+    background-color: var(--card-bg);
+    width: 100%;
+    height: 100%;
+    padding: 40px;
+    max-width: 800px;
+    border-radius: var(--border-radius);
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+    animation: fadeIn 0.5s ease-out;
+}
+
+.card-container {
+    position: relative;
+    display: flex;
+    padding-top: 20px;
+    padding-bottom: 20px;
+    background: var(--bg-overlay);
+    border-radius: var(--border-radius);
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+    margin-bottom: 10px;
+}
+
+.post-time {
+    position: absolute;
+    top: 0px;
+    right: 5px;
+}
+
+.post-thumbnail {
+    padding-left: 10px;
+    padding-right: 10px;
+    margin-right: 10px;
+    font-size: 1.5rem;
+}
+
+.post-reactions {
+    position: absolute;
+    bottom: 0px;
+    right: 5px;
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
