@@ -1,6 +1,7 @@
-import { Component } from '@angular/core';
+import { Component, OnInit } from '@angular/core';
 import { User } from '../../Interfaces/User';
 import { Post } from '../../Interfaces/Post';
+import { UserService } from '../../services/user';
 
 @Component({
   selector: 'app-feed',
@@ -9,7 +10,28 @@ import { Post } from '../../Interfaces/Post';
   styleUrl: './feed.css',
 })
 
-export class Feed {
+export class Feed implements OnInit {
+
+  users: any[] = [];
+
+  constructor(private userService: UserService) { }
+
+  ngOnInit(): void {
+    this.loadUsers();
+  }
+
+  loadUsers() {
+    this.userService.getUsers().subscribe((data: any) => {
+      this.users = data;
+    });
+  }
+
+  deleteUser(id: number) {
+    this.userService.deleteUser(id).subscribe(() => {
+      this.loadUsers();
+    });
+  }
+
   feedContent: Post[] = [
     {
       post_id: 1,
@@ -19,7 +41,7 @@ export class Feed {
       post_description: 'El día de hoy Benito estaba muy suavecito.',
       user_id: 'JorgeZ115',
       post_comments: ["Benito esta bonito"],
-      post_likes: [2,3,4],
+      post_likes: [2, 3, 4],
     },
     {
       post_id: 2,
@@ -29,7 +51,7 @@ export class Feed {
       post_description: 'El día de hoy Benito estaba muy suavecito.',
       user_id: 'JorgeZ115',
       post_comments: ["Benito esta bonito", "La gorda está muy gorda"],
-      post_likes: [2,3,4,5,6],
+      post_likes: [2, 3, 4, 5, 6],
     },
     {
       post_id: 3,
@@ -39,7 +61,7 @@ export class Feed {
       post_description: 'El día de hoy Benito estaba muy suavecito.',
       user_id: 'JorgeZ115',
       post_comments: [],
-      post_likes: [2,3],
+      post_likes: [2, 3],
     },
     {
       post_id: 4,
@@ -49,7 +71,7 @@ export class Feed {
       post_description: 'El día de hoy Benito estaba muy suavecito.',
       user_id: 'JorgeZ115',
       post_comments: [],
-      post_likes: [2,3],
+      post_likes: [2, 3],
     },
     {
       post_id: 5,
@@ -59,7 +81,7 @@ export class Feed {
       post_description: 'El día de hoy Benito estaba muy suavecito.',
       user_id: 'JorgeZ115',
       post_comments: [],
-      post_likes: [2,3],
+      post_likes: [2, 3],
     },
   ]
 }
