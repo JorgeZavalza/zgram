@@ -1,5 +1,6 @@
 import { HttpClient } from '@angular/common/http';
 import { Injectable } from '@angular/core';
+import { User } from '../Interfaces/User';
 
 @Injectable({
   providedIn: 'root',
@@ -14,11 +15,11 @@ export class UserService {
     return this.http.get(this.apiUrl);
   }
 
-  createUser(user: any) {
+  createUser(user: User) {
     return this.http.post(this.apiUrl, user);
   }
 
-  updateUser(id: number, user: any) {
+  updateUser(id: number, user: User) {
     return this.http.put(`${this.apiUrl}/${id}`, user);
   }
 

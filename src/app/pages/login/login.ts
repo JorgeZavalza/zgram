@@ -2,7 +2,7 @@ import { Component } from '@angular/core';
 import { FormBuilder, FormGroup, ReactiveFormsModule, Validators } from '@angular/forms';
 import { Router, RouterLink } from '@angular/router';
 import { CommonModule } from '@angular/common';
-import { Auth } from '../../services/auth';
+import { AuthService } from '../../services/auth';
 
 @Component({
   selector: 'app-login',
@@ -16,7 +16,7 @@ export class Login {
 
   constructor(
     private fb: FormBuilder,
-    private authService: Auth,
+    private authService: AuthService,
     private router: Router
   ) {
     this.loginForm = this.fb.group({
@@ -30,13 +30,15 @@ export class Login {
       return;
     }
 
-    const success = this.authService.login(this.loginForm.value);
+    const success = this.authService.login(this.loginForm.value).subscribe({
+      next: (response: any) => {
+        this.authService.saveToken(response.token);
+        this.router.navigate(['/feed']);
+      },
 
-    if (success) {
-      alert('Login successful');
-      this.router.navigate(['/login']);
-    } else {
-      this.errorMessage = 'Invalid credentials';
-    }
+      error: () => {
+        alert('Invalid credentials');
+      }
+    });
   }
 }

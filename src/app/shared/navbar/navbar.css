@@ -1,7 +1,3 @@
-body {
-    background: var(--bg-overlay);
-}
-
 .nav {
     min-height: var(--header-height);
     display: flex;
@@ -14,6 +10,11 @@ a {
     text-decoration: none;
     color: var(--primary-color);
     font-size: 1.4rem;
+}
+
+.nav-header-list a:hover,
+.login-button:hover {
+    color: var(--primary-dark);
 }
 
 .logo {
@@ -30,4 +31,22 @@ a {
 
 .nav-header-list a {
     padding: 10px;
+}
+
+.login-button,
+.register-button {
+    border-radius: 4px;
+    padding: 5px;
+    margin-left: 5px;
+}
+
+.register-button {
+    background-color: var(--primary-color);
+    color: var(--card-bg);
+    transition: all .3s ease, transform .2s ease-in-out;
+}
+
+.register-button:hover {
+    background-color: var(--primary-dark);
+    box-shadow: 0 0 0 3px var(--shadow-color-primary-hover);
 }

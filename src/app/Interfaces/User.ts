@@ -3,5 +3,5 @@ export interface User {
     email: string,
     password: string,
     username: string,
-    profile_id: Number
+    // profile_id: Number
 }

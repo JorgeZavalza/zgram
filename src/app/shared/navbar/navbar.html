@@ -16,30 +16,33 @@
         </div>
         <div class="nav-header-list">
             <ul class="navbar-nav">
-                <li class="nav-item">
-                    <a class="nav-link active" href="">Home</a>
+                <li>
+                    <a class="active" href="">Home</a>
                 </li>
-                <li class="nav-item">
-                    <a class="nav-link" href="#">Search</a>
+                <li>
+                    <a href="#">Search</a>
                 </li>
-                <li class="nav-item">
-                    <a class="nav-link" href="#">Trending</a>
+                <li>
+                    <a href="#">Trending</a>
                 </li>
             </ul>
         </div>
-        <div>
-            <div id="profile">
-                <ul class="navbar-nav">
-                    <li class="nav-item dropdown">
-                        <a class="nav-link dropdown-toggle">Dropdown link</a>
-                        <ul class="dropdown-menu" aria-labelledby="navbarDropdownMenuLink">
-                            <li><a class="dropdown-item" href="#">Action</a></li>
-                            <li><a class="dropdown-item" href="#">Another action</a></li>
-                            <li><a class="dropdown-item" href="#">Something else here</a></li>
-                        </ul>
-                    </li>
-                </ul>
-            </div>
+        <div id="profile">
+            @if (authenticated) {
+            <ul class="navbar-nav">
+                <li class="dropdown">
+                    <a class="dropdown-toggle">Dropdown link</a>
+                    <ul class="dropdown-menu" aria-labelledby="navbarDropdownMenuLink">
+                        <li><a class="dropdown-item" href="#">Action</a></li>
+                        <li><a class="dropdown-item" href="#">Another action</a></li>
+                        <li><a class="dropdown-item" href="#">Something else here</a></li>
+                    </ul>
+                </li>
+            </ul>
+            } @else {
+            <a href="login" class="login-button">Login</a>
+            <a href="register" class="register-button">Sign Up</a>
+            }
         </div>
     </div>
 

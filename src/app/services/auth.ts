@@ -1,28 +1,49 @@
-import { Injectable } from '@angular/core';
+import { Injectable, signal } from '@angular/core';
+import { HttpClient } from '@angular/common/http';
+import { User } from '../Interfaces/User';
 
 @Injectable({
   providedIn: 'root',
 })
 
-export class Auth {
-  register(user: any) {
-    console.log('Register user:', user);
+export class AuthService {
+  private apiUrl = 'http://localhost:4000/auth';
 
-    localStorage.setItem('user', JSON.stringify(user));
+  constructor(private http: HttpClient) { }
+
+  register(user: User) {
+    return this.http.post(
+      `${this.apiUrl}/register`,
+      user
+    );
   }
 
-  login(credentials: any): boolean {
-    const savedUser = localStorage.getItem('user');
-
-    if (!savedUser) {
-      return false;
-    }
-
-    const parsedUser = JSON.parse(savedUser);
-
-    return (
-      parsedUser.email === credentials.email &&
-      parsedUser.password === credentials.password
+  login(credentials: any) {
+    return this.http.post(
+      `${this.apiUrl}/login`,
+      credentials
     );
+  }
+
+  saveToken(token: string) {
+    localStorage.setItem('token', token);
+  }
+
+  getToken() {
+    return localStorage.getItem('token');
+  }
+
+  getCurrentUser() {
+    return this.http.get(
+      `${this.apiUrl}/me`
+    );
+  }
+
+  logout() {
+    localStorage.removeItem('token');
+  }
+
+  isLoggedIn(): boolean {
+    return !!this.getToken();
   }
 }
