@@ -8,10 +8,11 @@ import { User } from '../Interfaces/User';
 
 export class AuthService {
   private apiUrl = 'http://localhost:4000/auth';
+  currentUser = signal<User | null>(null);
 
   constructor(private http: HttpClient) { }
 
-  register(user: User) {
+  register(user: any) {
     return this.http.post(
       `${this.apiUrl}/register`,
       user
@@ -25,6 +26,14 @@ export class AuthService {
     );
   }
 
+  logout() {
+    localStorage.removeItem('token');
+  }
+
+  isLoggedIn(): boolean {
+    return !!this.getToken();
+  }
+
   saveToken(token: string) {
     localStorage.setItem('token', token);
   }
@@ -33,17 +42,27 @@ export class AuthService {
     return localStorage.getItem('token');
   }
 
-  getCurrentUser() {
-    return this.http.get(
-      `${this.apiUrl}/me`
-    );
+  setUser(user: any) {
+    this.currentUser.set(user as User);
   }
 
-  logout() {
-    localStorage.removeItem('token');
+  clearUser() {
+    this.currentUser.set(null);
   }
 
-  isLoggedIn(): boolean {
-    return !!this.getToken();
+  loadCurrentUser() {
+    if (!localStorage.getItem('token')) {
+      return;
+    }
+
+    this.http.get(`${this.apiUrl}/me`)
+      .subscribe({
+        next: (user) => {
+          this.currentUser.set(user as User);
+        },
+        error: () => {
+          this.logout();
+        }
+      });
   }
 }

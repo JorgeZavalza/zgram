@@ -1,4 +1,4 @@
-import { Component } from '@angular/core';
+import { Component, inject } from '@angular/core';
 import { AuthService } from '../../services/auth';
 
 @Component({
@@ -8,21 +8,5 @@ import { AuthService } from '../../services/auth';
   styleUrl: './navbar.css',
 })
 export class Navbar {
-  token: any;
-
-  constructor(
-    private authService: AuthService
-  ) {
-    this.token = authService.getToken();
-  }
-
-  OnInit() {
-    this.authService.getCurrentUser()
-      .subscribe(user => {
-
-        console.log(user);
-      });
-  }
-
-  authenticated: boolean = false;
+  public authService = inject(AuthService);
 }

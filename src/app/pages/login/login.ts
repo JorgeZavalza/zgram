@@ -33,6 +33,8 @@ export class Login {
     const success = this.authService.login(this.loginForm.value).subscribe({
       next: (response: any) => {
         this.authService.saveToken(response.token);
+        this.authService.setUser(response.user);
+
         this.router.navigate(['/feed']);
       },
 

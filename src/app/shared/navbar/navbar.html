@@ -28,14 +28,14 @@
             </ul>
         </div>
         <div id="profile">
-            @if (authenticated) {
+            @if  (authService.currentUser(); as user) {
             <ul class="navbar-nav">
                 <li class="dropdown">
-                    <a class="dropdown-toggle">Dropdown link</a>
+                    <a class="dropdown-toggle">{{user.username}}</a>
                     <ul class="dropdown-menu" aria-labelledby="navbarDropdownMenuLink">
-                        <li><a class="dropdown-item" href="#">Action</a></li>
-                        <li><a class="dropdown-item" href="#">Another action</a></li>
-                        <li><a class="dropdown-item" href="#">Something else here</a></li>
+                        <li><a class="dropdown-item" href="#">Profile</a></li>
+                        <li><a class="dropdown-item" href="#">Settings</a></li>
+                        <li><a class="dropdown-item" href="#">Logout</a></li>
                     </ul>
                 </li>
             </ul>

@@ -33,7 +33,7 @@ export class Register {
     if (this.registerForm.invalid) {
       return;
     }
-    const user: User = {
+    const user = {
       name: this.registerForm.value.name,
       email: this.registerForm.value.email,
       username: this.registerForm.value.username,
