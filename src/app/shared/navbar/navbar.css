@@ -50,3 +50,13 @@ a {
     background-color: var(--primary-dark);
     box-shadow: 0 0 0 3px var(--shadow-color-primary-hover);
 }
+
+.dropdown-menu {
+    background-color: var(--bg-overlay);
+}
+
+.dropdown-menu a {
+    text-decoration: none;
+    color: var(--primary-color);
+    font-size: 1.4rem;
+}
