@@ -1,0 +1,30 @@
+:host {
+  display: block;
+}
+
+.modal-content {
+  background: var(--bg-dark);
+  border-radius: var(--border-radius);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+  color: var(--primary-color);
+}
+
+.modal-header button {
+  color: var(--text-gray);
+  border-bottom: var(--text-gray);
+}
+
+.modal-header{
+  background: var(--card-bg);
+}
+
+.modal-header h4 {
+  color: var(--primary-color);
+}
+
+.modal-body,
+.modal-footer  {
+  background: var(--bg-overlay);
+  font-size: 1rem;
+  border-top: 0;
+}

@@ -31,15 +31,17 @@
             <ul class="dropdown-menu dropdown-menu-dark">
                 <li><a class="dropdown-item" href="#">Profile</a></li>
                 <li><a class="dropdown-item" href="#">Settings</a></li>
-                <li><a class="dropdown-item" href="#">Logout</a></li>
+                <li><a class="dropdown-item" data-bs-toggle="modal" data-bs-target="#logoutModal">Logout</a></li>
             </ul>
+            <confirm-dialog modalId="logoutModal" title="Logout" message="Are you sure you want to logout?"
+                (confirmed)="logout()">
+            </confirm-dialog>
             } @else {
             <a href="login" class="login-button">Login</a>
             <a href="register" class="register-button">Sign Up</a>
             }
         </div>
     </div>
-
 </body>
 
 </html>
