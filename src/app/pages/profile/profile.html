@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Profile</title>
+</head>
+
+<body>
+    <div class="banner-container">
+        <img src="" alt="">
+    </div>
+    <div class="profile-container">
+        <div class="profile-user">
+            <div class="profile-image"></div>
+            <h2>{{profile()?.username}}</h2>
+        </div>
+        <div class="profile-description">
+            <div class="profile-metrics">
+                <div class="post-count">Posts: <span>5</span></div>
+                <div class="followers-count">Followers: <span>50</span></div>
+                <div class="following-count">Following: <span>150</span></div>
+            </div>
+            <h4>{{profile()?.title}}</h4>
+            <p>{{profile()?.description}}</p>
+            @if (profile()?.description) {
+                <a href=""><i class="fa-solid fa-link profile-url"></i> {{profile()?.url}}</a>
+            }
+        </div>
+    </div>
+    <div class="profile-feed">
+        <h2>JorgeZ115's Activity</h2>
+        @for (item of feedContent; track item.post_id) {
+        <div class="card-container">
+            <span class="post-time">{{item.post_date}}</span>
+
+            <i class="post-thumbnail post-thumbnail fa-regular fa-comments"></i>
+            <div class="post-content">
+                <div class="username">
+                    <a>{{item.user_id}} </a>
+                </div>
+                <span class="post-description">Read a chapter of <a
+                        class="post-content-title">{{item.attachment_title}}</a></span>
+                <img class="post-user" src="" alt="">
+            </div>
+            <div class="post-reactions">
+                <span class="comments-count">{{item.post_comments.length}} <i class="fa-solid fa-comments"></i></span>
+                <span class="likes-count">{{item.post_likes.length}} <i class="fa-solid fa-heart"></i></span>
+            </div>
+        </div>
+        }
+    </div>
+</body>
+
+</html>

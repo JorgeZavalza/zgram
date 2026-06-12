@@ -13,16 +13,36 @@
             <h1>Create Account</h1>
 
             <form [formGroup]="registerForm" (ngSubmit)="onSubmit()">
+                <label for="name" [ngClass]="{'visible':inputName.value.length > 0}">Name</label>
+                <input type="text" placeholder="Name" #inputName id="name" formControlName="name" />
 
-                <input type="text" placeholder="Name" formControlName="name" />
+                <label for="username" [ngClass]="{'visible':inputUsername.value.length > 0}">Username</label>
+                <input type="text" placeholder="Username" #inputUsername id="username" formControlName="username" />
+                @if (errorMessages.username) {
+                <div class="warning-text text-danger">
+                    {{ errorMessages.username }}
+                </div>
+                }
 
-                <input type="text" placeholder="Username" formControlName="username" />
+                <label for="email" [ngClass]="{'visible':inputEmail.value.length > 0}">Email</label>
+                <input type="email" placeholder="Email" #inputEmail id="email" formControlName="email" />
+                @if (errorMessages.email) {
+                <div class="warning-text text-danger">
+                    {{ errorMessages.email }}
+                </div>
+                }
 
-                <input type="email" placeholder="Email" formControlName="email" />
+                <label for="password" [ngClass]="{'visible':inputPassword.value.length > 0}">Password</label>
+                <input type="password" placeholder="Password" #inputPassword id="password" formControlName="password" />
 
-                <input type="password" placeholder="Password" formControlName="password" />
-
-                <input type="password" placeholder="Confirm password" formControlName="confirm_password" />
+                <label for="confirm" [ngClass]="{'visible':inputConfirm.value.length > 0}">Confirm password</label>
+                <input type="password" placeholder="Confirm password" #inputConfirm id="confirm"
+                    formControlName="confirm_password" />
+                @if (registerForm.errors?.['passwordMismatch']) {
+                <div class="warning-text text-danger">
+                    Passwords do not match.
+                </div>
+                }
 
                 <button type="submit">Register</button>
             </form>
