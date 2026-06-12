@@ -1,25 +1,30 @@
 import { Routes } from '@angular/router';
-import { Feed } from './pages/feed/feed';
-import { Login } from './pages/login/login';
-import { Register } from './pages/register/register';
+import { FeedPage } from './pages/feed/feed';
+import { LoginPage } from './pages/login/login';
+import { RegisterPage } from './pages/register/register';
+import { ProfilePage } from './pages/profile/profile';
 import { authGuard } from './guards/auth-guard';
 import { guestGuard } from './guards/guest-guard';
 
 export const routes: Routes = [
     {
         path: '',
-        component: Feed,
+        component: FeedPage,
         canActivate: [authGuard]
     },
     {
-        path: 'login',
-        component: Login,
+        path: 'register',
+        component: RegisterPage,
         canActivate: [guestGuard]
     },
     {
-        path: 'register',
-        component: Register,
+        path: 'login',
+        component: LoginPage,
         canActivate: [guestGuard]
+    },
+    {
+        path: 'profile/:username',
+        component: ProfilePage,
     },
     {
         path: '**',

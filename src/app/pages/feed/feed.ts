@@ -10,27 +10,7 @@ import { UserService } from '../../services/user';
   styleUrl: './feed.css',
 })
 
-export class Feed implements OnInit {
-
-  users: any[] = [];
-
-  constructor(private userService: UserService) { }
-
-  ngOnInit(): void {
-    this.loadUsers();
-  }
-
-  loadUsers() {
-    this.userService.getUsers().subscribe((data: any) => {
-      this.users = data;
-    });
-  }
-
-  deleteUser(id: number) {
-    this.userService.deleteUser(id).subscribe(() => {
-      this.loadUsers();
-    });
-  }
+export class FeedPage {
 
   feedContent: Post[] = [
     {
