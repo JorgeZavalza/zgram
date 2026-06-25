@@ -8,6 +8,7 @@ import { AlertToast } from '../../shared/toasts/alert/alert';
 import { Toast } from 'bootstrap';
 import { PopUp } from '../../Interfaces/PopUp';
 import { ToastService } from '../../services/toast';
+
 @Component({
   selector: 'app-register',
   imports: [CommonModule, ReactiveFormsModule, RouterLink, AlertToast],
@@ -64,13 +65,13 @@ export class RegisterPage {
     this.loading = true;
     this.authService.register(user).subscribe({
       next: (response: any) => {
-        this.authService.saveToken(response.token);
         this.loading = false;
         this.router.navigate(['/login']);
       },
 
       error: (error: any) => {
         this.loading = false;
+        
         const errors = error.error.errors;
         if (errors.username) {
           this.registerForm.get('username')?.setErrors({ server: errors.username });
