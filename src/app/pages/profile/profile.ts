@@ -1,7 +1,7 @@
 import { Component, inject, OnInit, signal } from '@angular/core';
 import { Post } from '../../Interfaces/Post';
 import { ProfileService } from '../../services/profile';
-import { Profile } from '../../Interfaces/profile';
+import { Profile } from '../../Interfaces/Profile';
 import { ActivatedRoute, Router } from '@angular/router';
 
 @Component({
