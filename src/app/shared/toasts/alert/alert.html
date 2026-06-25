@@ -1,0 +1,11 @@
+<div id="liveToast" class="toast" role="alert" aria-live="assertive" aria-atomic="true">
+    <div class="toast-header">
+        <i class="toast-icon fa-solid fa-triangle-exclamation"></i>
+        <strong class="me-auto">{{toastService.toastTitle()}}</strong>
+        <small class="text-muted">Just now!</small>
+        <button type="button" data-bs-dismiss="toast" aria-label="Close"><i class="fa-solid fa-xmark"></i></button>
+    </div>
+    <div class="toast-body">
+        {{toastService.toastMessage()}}
+    </div>
+</div>

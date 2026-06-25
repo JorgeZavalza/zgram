@@ -1,10 +1,13 @@
-import { Component, signal } from '@angular/core';
+import { Component, inject, signal } from '@angular/core';
 import { FormBuilder, FormGroup, ReactiveFormsModule, Validators } from '@angular/forms';
 import { AuthService } from '../../services/auth';
 import { Router, RouterLink } from '@angular/router';
 import { CommonModule } from '@angular/common';
 import { passwordMatchValidator } from '../../shared/functions/passwordMatchValidator';
 import { AlertToast } from '../../shared/toasts/alert/alert';
+import { Toast } from 'bootstrap';
+import { PopUp } from '../../Interfaces/PopUp';
+import { ToastService } from '../../services/toast';
 @Component({
   selector: 'app-register',
   imports: [CommonModule, ReactiveFormsModule, RouterLink, AlertToast],
@@ -15,7 +18,13 @@ export class RegisterPage {
   registerForm: FormGroup;
   errorMessages: any = {};
   serverError = signal<string>('');
-  toastMessage: string = '';
+  loading: boolean = false;
+  toastService = inject(ToastService);
+  toastContent: PopUp = {
+    type: '',
+    title: '',
+    message: ''
+  };
 
 
   // TODO: Create a validator to compare both passwords
@@ -52,32 +61,59 @@ export class RegisterPage {
       password: this.registerForm.value.password
     }
 
+    this.loading = true;
     this.authService.register(user).subscribe({
       next: (response: any) => {
         this.authService.saveToken(response.token);
-        this.router.navigate(['/feed']);
+        this.loading = false;
+        this.router.navigate(['/login']);
       },
 
-      error: (error) => {
-        this.errorMessages = error.error.errors;
+      error: (error: any) => {
+        this.loading = false;
+        const errors = error.error.errors;
+        if (errors.username) {
+          this.registerForm.get('username')?.setErrors({ server: errors.username });
+        }
+        if (errors.email) {
+          this.registerForm.get('email')?.setErrors({ server: errors.email });
+        }
 
+        this.registerForm.markAllAsTouched();
+        this.toastContent.type = 'alert';
         switch (error.status) {
           case 409:
-            this.serverError.set('Username or email already exists');
+            this.toastContent.title = 'Already exist!';
+            this.toastContent.message = 'Username or email already exists';
             break;
 
           case 400:
-            this.serverError.set('Invalid data');
+            this.toastContent.title = 'Error!';
+            this.toastContent.message = 'Invalid data';
             break;
 
           case 500:
-            this.serverError.set('Server error');
+            this.toastContent.title = 'Error!';
+            this.toastContent.message = 'Server error';
             break;
 
           default:
-            this.serverError.set('Something went wrong');
+            this.toastContent.title = 'Error!';
+            this.toastContent.message = 'Something went wrong';
         }
+        
+        this.toastService.build(this.toastContent);
+        this.showToast();
       }
     });
+
+  }
+
+  showToast() {
+    const toastElement = document.getElementById('liveToast');
+    if (toastElement) {
+      const toast = new Toast(toastElement);
+      toast.show();
+    }
   }
 }

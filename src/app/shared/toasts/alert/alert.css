@@ -1,0 +1,49 @@
+:host {
+  display: block;
+}
+
+.toast {
+  background-color: var(--card-bg);
+}
+
+.toast-header {
+  background-color: var(--card-hover);
+  color: var(--text-light);
+  font-size: 1rem;
+}
+
+.toast-icon {
+  color: red;
+  font-size: 1.5rem;
+  margin-right: 20px;
+}
+
+
+.toast-header button {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin-top: 0px;
+  margin-left: 10px;
+  padding: 10px;
+  border: none;
+  border-radius: var(--border-radius);
+  background: var(--primary-color);
+  color: black;
+  cursor: pointer;
+}
+
+.toast-header button:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 5px 15px rgba(74, 128, 222, 0.3);
+}
+
+.toast-header button i {
+  color: var(--text-dark);
+  font-size: 1.3rem;
+}
+
+.toast-body {
+  color: var(--text-light);
+  font-size: 1rem;
+}

@@ -18,17 +18,19 @@
 
                 <label for="username" [ngClass]="{'visible':inputUsername.value.length > 0}">Username</label>
                 <input type="text" placeholder="Username" #inputUsername id="username" formControlName="username" />
-                @if (errorMessages.username) {
+                @if (loading) {<div class="warning-text">Validating...</div>}
+                @if (registerForm.get('username')?.errors?.['server']) {
                 <div class="warning-text text-danger">
-                    {{ errorMessages.username }}
+                    {{ registerForm.get('username')?.errors?.['server'] }}
                 </div>
                 }
 
                 <label for="email" [ngClass]="{'visible':inputEmail.value.length > 0}">Email</label>
                 <input type="email" placeholder="Email" #inputEmail id="email" formControlName="email" />
-                @if (errorMessages.email) {
+                @if (loading) {<div class="warning-text">Validating...</div>}
+                @if (registerForm.get('email')?.errors?.['server']) {
                 <div class="warning-text text-danger">
-                    {{ errorMessages.email }}
+                    {{ registerForm.get('email')?.errors?.['server'] }}
                 </div>
                 }
 
@@ -52,6 +54,9 @@
                 <a routerLink="/login">Login</a>
             </p>
         </div>
+    </div>
+    <div class="position-fixed bottom-0 end-0 p-3" style="z-index: 11">
+        <alert-toast/>
     </div>
 </body>
 
