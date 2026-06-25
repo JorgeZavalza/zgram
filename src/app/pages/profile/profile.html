@@ -30,7 +30,7 @@
         </div>
     </div>
     <div class="profile-feed">
-        <h2>JorgeZ115's Activity</h2>
+        <h2>{{profile()?.username}}'s activity</h2>
         @for (item of feedContent; track item.post_id) {
         <div class="card-container">
             <span class="post-time">{{item.post_date}}</span>
