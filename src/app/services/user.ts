@@ -7,7 +7,7 @@ import { User } from '../Interfaces/User';
 })
 
 export class UserService {
-  private apiUrl = 'http://localhost:4000/users';
+  private apiUrl = 'http://localhost:4000/user';
 
   constructor(private http: HttpClient) { }
 
